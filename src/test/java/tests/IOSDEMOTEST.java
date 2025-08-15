@@ -9,13 +9,12 @@ public class IOSDEMOTEST {
     IOSDriver driver;
     @BeforeClass
     public void setup() throws Exception {
-        DesiredCapabilities caps = new DesiredCapabilities();
+        DesiredCapabilities caps    = new DesiredCapabilities();
         caps.setCapability(MobileCapabilityType.PLATFORM_NAME, "iOS");
         caps.setCapability(MobileCapabilityType.DEVICE_NAME, "iPhone 15 Pro");
         caps.setCapability(MobileCapabilityType.PLATFORM_VERSION, "17.0");
         caps.setCapability(MobileCapabilityType.APP, "/path/to/your.app");
         caps.setCapability("autoAcceptAlerts", true); // Use string key instead of IOSMobileCapabilityType
-
         driver = new IOSDriver(new URL("http://127.0.0.1:4723/wd/hub"), caps);
     }
     @Test
